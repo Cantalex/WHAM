@@ -5,6 +5,8 @@ import os.path as osp
 import os
 import time
 import torch
+import yaml
+
 from pathlib import Path
 from multiprocessing import Process, Queue
 
@@ -53,7 +55,17 @@ class SLAMModel(object):
         intrinsics = torch.from_numpy(intrinsics).cuda()
         
         if self.slam is None:
-            cfg.merge_from_file(self.dpvo_cfg)
+            # Load YAML manually
+            with open(self.dpvo_cfg, 'r') as f:
+                dpvo_config = yaml.safe_load(f)
+
+            # Ensure the missing key exists before merging
+            for key in dpvo_config.keys():
+                if not hasattr(cfg, key):  # Check if key exists in cfg
+                    setattr(cfg, key, dpvo_config[key])  # Add the key manually
+
+            # Merge manually
+            cfg.merge_from_list(sum([[k, v] for k, v in dpvo_config.items()], []))
             cfg.BUFFER_SIZE = self.buffer
             self.slam = DPVO(cfg, self.dpvo_ckpt, ht=image.shape[1], wd=image.shape[2], viz=False)
         

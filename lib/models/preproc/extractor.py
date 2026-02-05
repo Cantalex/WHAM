@@ -11,7 +11,7 @@ import scipy.signal as signal
 from progress.bar import Bar
 from scipy.ndimage.filters import gaussian_filter1d
 
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 from .backbone.hmr2 import hmr2
 from .backbone.utils import process_image
 from ...utils.imutils import flip_kp, flip_bbox

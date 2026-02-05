@@ -5,7 +5,7 @@ from __future__ import division
 import torch
 import numpy as np
 
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 
 def root_centering(X, joint_type='coco'):
     """Center the root joint to the pelvis."""

@@ -6,7 +6,7 @@ import os
 import torch
 import joblib
 
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 from .._dataset import BaseDataset
 from ...utils import transforms
 from ...utils import data_utils as d_utils

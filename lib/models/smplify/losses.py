@@ -1,4 +1,6 @@
 import torch
+from pathlib import Path
+from smplx import SMPL
 
 def gmof(x, sigma):
     """
@@ -22,6 +24,8 @@ class SMPLifyLoss(torch.nn.Module):
                  cam_intrinsics,
                  init_pose, 
                  device,
+                 real_height_cm=None,
+                 height_loss_weight=500,
                  **kwargs
                  ):
         
@@ -30,6 +34,16 @@ class SMPLifyLoss(torch.nn.Module):
         self.res = res
         self.cam_intrinsics = cam_intrinsics
         self.init_pose = torch.from_numpy(init_pose).float().to(device)
+
+        self.real_height_m = None
+        if real_height_cm is not None:
+            self.real_height_m = real_height_cm / 100.0  # SMPL is in meters
+        self.height_loss_weight = height_loss_weight
+
+        # Initialize measurer once
+        smpl_model_path = Path('thirdparty/wham/dataset/body_models/smpl/')
+        self.smpl= SMPL(model_path=smpl_model_path, gender='neutral').to(device)
+        
         
     def forward(self, output, params, input_keypoints, bbox, 
                 reprojection_weight=100., regularize_weight=60.0, 
@@ -57,13 +71,46 @@ class SMPLifyLoss(torch.nn.Module):
         pose_diff = compute_jitter(pose).mean()
         cam_diff = compute_jitter(cam).mean()
         smooth_error = pose_diff + cam_diff
+
+        # Loss 5. Height loss (fixed with real SMPL model)
+        height_error = torch.tensor(0.0, device=pose.device)
+        if self.real_height_m is not None:
+            # Create a T-pose: all joints at zero
+            tpose_pose = torch.zeros((shape.shape[0], 72), device=shape.device)  # (batch_size, 72)
+
+            # Pick first frame betas (shape should not vary across frames)
+            betas = shape[:, 0, :].squeeze(0)  # (10,)
+
+            # Add batch dimension if needed
+            betas = betas.unsqueeze(0)  # (1, 10)
+
+            # Now betas are OK to use
+            smpl_output = self.smpl(
+                betas=betas,
+                body_pose=tpose_pose[:, 3:],
+                global_orient=tpose_pose[:, :3],
+                transl=None
+            )
+
+            vertices = smpl_output.vertices  # (batch_size, 6890, 3)
+
+            # Measure height
+            max_y = vertices[:, :, 1].max(dim=1).values  # Y-axis assumed UP
+            min_y = vertices[:, :, 1].min(dim=1).values
+            measured_height_m = max_y - min_y
+
+            # Height loss
+            height_error = (measured_height_m - self.real_height_m).pow(2).mean()
+            # print("Measured height (m):", measured_height_m)
+
         
         # Sum up losses
         loss = {
             'reprojection': reprojection_weight * reprojection_error,
             'regularize': regularize_weight * regularize_error,
             'shape': shape_error,
-            'smooth': smooth_weight * smooth_error
+            'smooth': smooth_weight * smooth_error,
+            'height': self.height_loss_weight * height_error
         }
         
         return loss

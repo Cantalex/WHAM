@@ -6,7 +6,7 @@ import torch
 import numpy as np
 from skimage.util.shape import view_as_windows
 
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 from .utils.normalizer import Normalizer
 from ..utils.imutils import transform
 

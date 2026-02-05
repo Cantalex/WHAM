@@ -5,9 +5,9 @@ from __future__ import division
 import torch
 import numpy as np
 from torch import nn
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 from .utils import rollout_global_motion
-from lib.utils.transforms import axis_angle_to_matrix
+from thirdparty.wham.lib.utils.transforms import axis_angle_to_matrix
 
 
 class Regressor(nn.Module):

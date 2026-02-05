@@ -2,7 +2,7 @@ import os
 import torch
 from tqdm import tqdm
 
-from lib.models import build_body_model
+from thirdparty.wham.lib.models import build_body_model
 from .losses import SMPLifyLoss
 
 class TemporalSMPLify():
@@ -14,7 +14,8 @@ class TemporalSMPLify():
                  num_steps=10,
                  img_w=None,
                  img_h=None,
-                 device=None
+                 device=None,
+                 real_subject_height=None
                  ):
         
         self.smpl = smpl
@@ -24,6 +25,7 @@ class TemporalSMPLify():
         self.img_w = img_w
         self.img_h = img_h
         self.device = device
+        self.real_subject_height=real_subject_height
         
     def fit(self, init_pred, keypoints, bbox, **kwargs):
         

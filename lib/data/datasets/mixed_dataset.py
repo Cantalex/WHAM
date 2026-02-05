@@ -8,7 +8,7 @@ import numpy as np
 from .amass import AMASSDataset
 from .videos import Human36M, ThreeDPW, MPII3D, InstaVariety
 from .bedlam import BEDLAMDataset
-from lib.utils.data_utils import make_collate_fn
+from thirdparty.wham.lib.utils.data_utils import make_collate_fn
 
 
 class DataFactory(torch.utils.data.Dataset):

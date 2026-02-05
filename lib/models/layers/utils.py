@@ -1,5 +1,5 @@
 import torch
-from lib.utils import transforms
+from thirdparty.wham.lib.utils import transforms
 
 
 

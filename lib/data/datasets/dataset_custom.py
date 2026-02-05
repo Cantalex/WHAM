@@ -39,7 +39,7 @@ def convert_dpvo_to_cam_angvel(traj, fps):
 
 
 class CustomDataset(torch.utils.data.Dataset):
-    def __init__(self, cfg, tracking_results, slam_results, width, height, fps):
+    def __init__(self, cfg, tracking_results, slam_results, width, height, fps, K):
         
         self.tracking_results = tracking_results
         self.slam_results = slam_results
@@ -47,7 +47,10 @@ class CustomDataset(torch.utils.data.Dataset):
         self.height = height
         self.fps = fps
         self.res = torch.tensor([width, height]).float()
-        self.intrinsics = compute_cam_intrinsics(self.res)
+        if K is None:
+            self.intrinsics = compute_cam_intrinsics(self.res)
+        else:
+            self.intrinsics = K
         
         self.device = cfg.DEVICE.lower()
         

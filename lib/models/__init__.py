@@ -3,7 +3,7 @@ import yaml
 import torch
 from loguru import logger
 
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 from .smpl import SMPL
 
 

@@ -4,9 +4,9 @@ from __future__ import division
 
 import torch
 import joblib
-from lib.utils import transforms
+from thirdparty.wham.lib.utils import transforms
 
-from configs import constants as _C
+from thirdparty.wham.configs import constants as _C
 
 from ..utils.augmentor import *
 from .._dataset import BaseDataset

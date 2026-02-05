@@ -7,11 +7,18 @@ import imageio
 import numpy as np
 from progress.bar import Bar
 
-from lib.vis.renderer import Renderer, get_global_cameras
+from thirdparty.wham.lib.vis.renderer import Renderer, get_global_cameras
 
-def run_vis_on_demo(cfg, video, results, output_pth, smpl, vis_global=True):
+def run_vis_on_demo(cfg, video, results, K, output_pth, smpl, vis_global=True):
     # to torch tensor
     tt = lambda x: torch.from_numpy(x).float().to(cfg.DEVICE)
+
+    # Find the subject that appears the most
+    n_frames = {k: len(results[k]['frame_ids']) for k in results.keys()}
+    sid = max(n_frames, key=n_frames.get)  # Subject appearing the most
+
+    # Keep only this subject in results
+    results = {sid: results[sid]} 
     
     cap = cv2.VideoCapture(video)
     fps = cap.get(cv2.CAP_PROP_FPS)
@@ -19,7 +26,11 @@ def run_vis_on_demo(cfg, video, results, output_pth, smpl, vis_global=True):
     width, height = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
     
     # create renderer with cliff focal length estimation
-    focal_length = (width ** 2 + height ** 2) ** 0.5
+    if K is None:
+        focal_length = (width ** 2 + height ** 2) ** 0.5
+    else:
+        focal_length = (K[0, 0] + K[1, 1]) / 2
+        
     renderer = Renderer(width, height, focal_length, cfg.DEVICE, smpl.faces)
     
     if vis_global:
