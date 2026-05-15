@@ -2,7 +2,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import division
 
-from thirdparty.wham.configs import constants as _C
+from app.inference.wham.thirdparty.wham.configs import constants as _C
 
 import torch
 import numpy as np

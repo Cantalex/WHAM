@@ -7,7 +7,7 @@ import imageio
 import numpy as np
 from progress.bar import Bar
 
-from thirdparty.wham.lib.vis.renderer import Renderer, get_global_cameras
+from app.inference.wham.thirdparty.wham.lib.vis.renderer import Renderer, get_global_cameras
 
 def run_vis_on_demo(cfg, video, results, K, output_pth, smpl, vis_global=True):
     # to torch tensor

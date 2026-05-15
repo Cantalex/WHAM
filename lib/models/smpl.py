@@ -6,13 +6,13 @@ import os, sys
 
 import torch
 import numpy as np
-from thirdparty.wham.lib.utils import transforms
+from app.inference.wham.thirdparty.wham.lib.utils import transforms
 
 from smplx import SMPL as _SMPL
 from smplx.utils import SMPLOutput as ModelOutput
 from smplx.lbs import vertices2joints
 
-from thirdparty.wham.configs import constants as _C
+from app.inference.wham.thirdparty.wham.configs import constants as _C
 
 class SMPL(_SMPL):
     """ Extension of the official SMPL implementation to support more joints """

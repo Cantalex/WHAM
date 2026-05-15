@@ -41,7 +41,7 @@ class SMPLifyLoss(torch.nn.Module):
         self.height_loss_weight = height_loss_weight
 
         # Initialize measurer once
-        smpl_model_path = Path('thirdparty/wham/dataset/body_models/smpl/')
+        smpl_model_path = Path('app/inference/wham/thirdparty/wham/dataset/body_models/smpl/')
         self.smpl= SMPL(model_path=smpl_model_path, gender='neutral').to(device)
         
         

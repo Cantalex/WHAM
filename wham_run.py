@@ -9,14 +9,14 @@ from loguru import logger
 from progress.bar import Bar
 from scipy.spatial.transform import Rotation as R
 
-from thirdparty.wham.lib.models.smplify.smplify_h import TemporalSMPLify_h
-from thirdparty.wham.lib.utils.inference_utils import adjust_slam_to_origin
-from thirdparty.wham.lib.data.datasets import CustomDataset
-from thirdparty.wham.lib.utils.imutils import avg_preds
-from thirdparty.wham.lib.utils.transforms import matrix_to_axis_angle
-from thirdparty.wham.lib.models.preproc.detector import DetectionModel
-from thirdparty.wham.lib.models.preproc.extractor import FeatureExtractor
-from thirdparty.wham.lib.models.smplify import TemporalSMPLify
+from app.inference.wham.thirdparty.wham.lib.models.smplify.smplify_h import TemporalSMPLify_h
+from app.inference.wham.thirdparty.wham.lib.utils.inference_utils import adjust_slam_to_origin
+from app.inference.wham.thirdparty.wham.lib.data.datasets import CustomDataset
+from app.inference.wham.thirdparty.wham.lib.utils.imutils import avg_preds
+from app.inference.wham.thirdparty.wham.lib.utils.transforms import matrix_to_axis_angle
+from app.inference.wham.thirdparty.wham.lib.models.preproc.detector import DetectionModel
+from app.inference.wham.thirdparty.wham.lib.models.preproc.extractor import FeatureExtractor
+from app.inference.wham.thirdparty.wham.lib.models.smplify import TemporalSMPLify
 
 
 class WHAMRun:
@@ -26,7 +26,7 @@ class WHAMRun:
         self._run_global = True
         if slam_type=='standard' and run_global:
             try: 
-                from thirdparty.wham.lib.models.preproc.slam import SLAMModel
+                from app.inference.wham.thirdparty.wham.lib.models.preproc.slam import SLAMModel
                 self._run_global = True
             except: 
                 logger.info('DPVO is not properly installed. Only estimate in local coordinates !')
@@ -89,7 +89,7 @@ class WHAMRun:
 
             slam = None
             if standard and run_global:
-                from thirdparty.wham.lib.models.preproc.slam import SLAMModel
+                from app.inference.wham.thirdparty.wham.lib.models.preproc.slam import SLAMModel
                 slam = SLAMModel(video, output_pth, width, height, calib)            
 
             bar = Bar('Preprocess: 2D detection', fill='#', max=length)
@@ -216,7 +216,7 @@ class WHAMRun:
         """
         Visualization method.
         """
-        from thirdparty.wham.lib.vis.run_vis import run_vis_on_demo
+        from app.inference.wham.thirdparty.wham.lib.vis.run_vis import run_vis_on_demo
         with torch.no_grad():
             run_vis_on_demo(self.cfg, video, results, K_np, output_pth, network.smpl, vis_global=run_global)
 
@@ -244,7 +244,7 @@ class WHAMRun:
 
         joblib.dump(results, output_file)
 
-        if visualize:
-            self.visualize(video, results, K_np, network, output_pth, run_global=run_global)
+        # if visualize:
+        #     self.visualize(video, results, K_np, network, output_pth, run_global=run_global)
 
         return initial_rotation, initial_translation, results, run_global

@@ -5,7 +5,7 @@ from __future__ import division
 import torch
 import numpy as np
 
-from thirdparty.wham.lib.utils import transforms
+from app.inference.wham.thirdparty.wham.lib.utils import transforms
 
 
 def make_collate_fn():

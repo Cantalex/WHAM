@@ -2,7 +2,6 @@ import os
 import torch
 from tqdm import tqdm
 
-from thirdparty.wham.lib.models import build_body_model
 from .losses import SMPLifyLoss
 
 class TemporalSMPLify():

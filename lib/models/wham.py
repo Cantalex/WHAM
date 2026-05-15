@@ -6,10 +6,10 @@ import torch
 from torch import nn
 import numpy as np
 
-from thirdparty.wham.configs import constants as _C
-from thirdparty.wham.lib.models.layers import (MotionEncoder, MotionDecoder, TrajectoryDecoder, TrajectoryRefiner, Integrator, 
+from app.inference.wham.thirdparty.wham.configs import constants as _C
+from app.inference.wham.thirdparty.wham.lib.models.layers import (MotionEncoder, MotionDecoder, TrajectoryDecoder, TrajectoryRefiner, Integrator, 
                                rollout_global_motion, reset_root_velocity, compute_camera_motion)
-from thirdparty.wham.lib.utils.transforms import axis_angle_to_matrix
+from app.inference.wham.thirdparty.wham.lib.utils.transforms import axis_angle_to_matrix
 
 
 class Network(nn.Module):

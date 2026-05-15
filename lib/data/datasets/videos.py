@@ -5,7 +5,7 @@ from __future__ import division
 import os
 import torch
 
-from thirdparty.wham.configs import constants as _C
+from app.inference.wham.thirdparty.wham.configs import constants as _C
 from .dataset3d import Dataset3D
 from .dataset2d import Dataset2D
 from ...utils.kp_utils import convert_kps

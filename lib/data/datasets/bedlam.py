@@ -4,9 +4,9 @@ from __future__ import division
 
 import torch
 import joblib
-from thirdparty.wham.lib.utils import transforms
+from app.inference.wham.thirdparty.wham.lib.utils import transforms
 
-from thirdparty.wham.configs import constants as _C
+from app.inference.wham.thirdparty.wham.configs import constants as _C
 
 from .amass import compute_contact_label, perspective_projection
 from ..utils.augmentor import *

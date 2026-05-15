@@ -1,5 +1,5 @@
 import torch
-from thirdparty.wham.lib.utils import transforms
+from app.inference.wham.thirdparty.wham.lib.utils import transforms
 
 
 
